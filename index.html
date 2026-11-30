@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スーパー記録くんneo3｜更新履歴とテンプレート</title>
+<meta name="description" content="スーパー記録くんneo3の更新履歴と、スプレッドシートのテンプレート受け取りページです。">
+<style>
+  :root { --ink:#1e293b; --sub:#475569; --line:#e2e8f0; --bg:#f8fafc; --main:#4f46e5; --warn:#be123c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1rem; margin: 0 0 6px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--sub); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:12px 0; }
+  .btn { display:inline-block; background:var(--main); color:#fff; font-weight:700; text-decoration:none; padding:12px 22px; border-radius:12px; }
+  .btn:hover { opacity:.9; }
+  .btn.off { background:#94a3b8; pointer-events:none; }
+  .now { display:inline-block; font-size:.8rem; font-weight:700; color:var(--main); background:#eef2ff; border:1px solid #c7d2fe; border-radius:999px; padding:2px 12px; }
+  .ver { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .ver b { font-size:1.1rem; }
+  .ver time { color:var(--sub); font-size:.85rem; }
+  .tag { font-size:.72rem; font-weight:700; background:#dcfce7; color:#166534; border-radius:999px; padding:1px 10px; }
+  ul, ol { margin: 6px 0; padding-left: 1.4em; }
+  li { margin: 3px 0; }
+  code { background:#f1f5f9; border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
+  .warn { border-color:#fecdd3; background:#fff1f2; }
+  .warn h3 { color: var(--warn); }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); color:var(--sub); font-size:.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="now">いまの最新版： <span id="latest"></span></p>
+  <h1>🎙️ スーパー記録くんneo3</h1>
+  <p class="lead">スプレッドシートとWebアプリだけで音声（MP3）・動画・写真・お絵かき・テキスト・画面録画をGoogleドライブへ集め（Gemini Notebook等での分析にそのまま対応）、さらに希望者は先生のGemini Canvasからワンクリック要約＆Googleドキュメント出力も使えるアプリです。</p>
+
+  <h2>テンプレートを受け取る</h2>
+  <div class="card">
+    <p>下のボタンを押すとテンプレート画面が開きます。右上の「テンプレートを使用」を押すと、自分専用のスプレッドシートがドライブにコピーされます。詳しい使い方はシート左端の「説明書」タブに丁寧に書いてあります。</p>
+    <p><a id="template" class="btn off" href="#">テンプレートは準備中です</a></p>
+    <p class="lead">Canvasアプリなし（スプレッドシート＋Webアプリ単体）でもそのまま使えます。子どもたちにはデプロイした /exec URLだけを配ればOKです。</p>
+  </div>
+
+  <h2>新しい版に乗り換えるには</h2>
+  <div class="card">
+    <p>配ったコピーは自動では新しくなりません。次の順で乗り換えます。これまでに保存されたドライブ内のメディアファイルやGoogleドキュメントはそのまま残ります。</p>
+    <ol>
+      <li>上のボタンで、新しいテンプレートをコピーします。</li>
+      <li>新しいシートのメニュー「🎙️ スーパー記録くんneo3 ＞ ① かんたん初期セットアップ」を実行し、「拡張機能 ＞ Apps Script ＞ 新しいデプロイ」でURLを発行します。</li>
+      <li>Canvas連携コースも使う場合は、先にGeminiでCanvasをONにし、<code>Gemini APIを使って一言返すシンプルなReact(.jsx)アプリを作って。アプリの名前は「スーパー記録くんneo3」にして。</code> と送って器を用意してから、メニュー「📋 【Canvas連携】Canvasアプリのコードをコピー（任意）」のコードに書き換えます。</li>
+    </ol>
+    <p class="lead">いま使っている版は、Canvas画面の上部か、「設定」シートのバージョン欄で分かります。</p>
+  </div>
+
+  <h2>使うときに大切にしてほしいこと</h2>
+  <div class="card warn">
+    <h3>⚠️ 安全に使うためのお約束</h3>
+    <ul>
+      <li>児童生徒が操作する画面〜Googleドライブ保存までの経路には Gemini API は一切関与していません。</li>
+      <li>先生用の Gemini Canvas 画面そのものの「共有リンク」は児童生徒に配らず、結果の提示・共有は必ず出力された「Googleドキュメント」や「PNG画像」で行ってください。</li>
+      <li>AI学習へのデータ利用を防ぐため、AI分析は学校の「Google Workspace for Education」アカウントで行い、記録時の名前欄は「1班」「3番」などの班名・出席番号で運用することを推奨します（各校・自治体の規定に従ってください）。</li>
+      <li>管理スプレッドシートと、64文字合言葉が埋め込まれた先生用Canvasコードは先生ご本人専用として管理してください。</li>
+    </ul>
+  </div>
+
+  <h2>更新履歴</h2>
+  <div id="history"></div>
+
+  <footer>
+    <p>制作・著作: 前多 昌顕（Masaaki Maeta）</p>
+    <p>校内・教育現場での利用と同一組織内での共有は自由です。Webサイト・SNSなどへの無断転載・再配布、商用利用はご遠慮ください。</p>
+  </footer>
+</main>
+
+<script>
+const TEMPLATE_URL = "https://docs.google.com/spreadsheets/d/1q0que6tScWu1P-LVSKkA_5glL26IIP8eRYVO25ahtUw/template/preview";
+
+function render(HISTORY) {
+  document.getElementById("latest").textContent = "v" + HISTORY[0].version + "（" + HISTORY[0].date.replace(/-/g, "/") + "）";
+  if (TEMPLATE_URL) {
+    const a = document.getElementById("template");
+    a.href = TEMPLATE_URL; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "📄 テンプレートを開く（v" + HISTORY[0].version + "）";
+    a.classList.remove("off");
+  }
+  const box = document.getElementById("history");
+  box.textContent = "";
+  HISTORY.forEach(function (h, i) {
+    const card = document.createElement("div"); card.className = "card";
+    const head = document.createElement("div"); head.className = "ver";
+    const b = document.createElement("b"); b.textContent = "v" + h.version;
+    const t = document.createElement("time"); t.dateTime = h.date; t.textContent = h.date.replace(/-/g, "/");
+    head.append(b, t);
+    if (i === 0) { const s = document.createElement("span"); s.className = "tag"; s.textContent = "最新"; head.append(s); }
+    const ul = document.createElement("ul");
+    h.items.forEach(function (x) { const li = document.createElement("li"); li.textContent = x; ul.append(li); });
+    card.append(head, ul); box.append(card);
+  });
+}
+fetch("history.json?t=" + Date.now(), { cache: "no-store" })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (d) { render(d.history); })
+  .catch(function () {
+    document.getElementById("latest").textContent = "読み込めませんでした";
+    document.getElementById("history").textContent = "更新履歴を読み込めませんでした。少し待ってから、ページを開き直してください。";
+  });
+</script>
+</body>
+</html>
